@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.1.5"
+  version: "0.1.6"
   python_min: "3.15"
 
 recipe:
@@ -10,7 +10,7 @@ recipe:
 
 source:
   - url: https://pypi.org/packages/source/q/quant-ranger/quant_ranger-${{ version }}.tar.gz
-    sha256: 074399f9d5e18e0bcced66efa9218d69f93a4c778e0d73844486e404372f22d2
+    sha256: 70f84b56f839a75404c3a913c489c27fcf07d1f50c9e749c963b911c93503f76
   - url: https://raw.githubusercontent.com/Quantco/quant-ranger/refs/tags/v${{ version }}/skills/create-custom-updater/SKILL.md
     sha256: cca10bdf839986dc3c64fa1667194ba97d4492e4f9725795d412ce743bbbcfca
     file_name: SKILL.md
@@ -56,8 +56,7 @@ outputs:
       - python:
           imports:
             - quant_ranger
-          # conda-forge's zizmor ships no dist-info
-          pip_check: false
+          pip_check: true
           python_version:
             - ${{ python_min }}.*
             - '*'
